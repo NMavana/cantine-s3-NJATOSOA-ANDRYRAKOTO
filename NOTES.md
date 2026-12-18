@@ -2,12 +2,12 @@
 
 ## Le binôme
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+|            | Nom et prénom            | Numéro d'étudiant | Identifiant GitHub ou GitLab |
+| ---------- | ------------------------ | ----------------- | ---------------------------- |
+| Étudiant A | NJATOSOA Abrahama Mavana | ETU 4792          | https://github.com/NMavana   |
+| Étudiant B | ANDRYRAKOTO Diary Messi  | ETU 5068          | https://github.com/diary5009 |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/NMavana/cantine-s3-NJATOSOA-ANDRYRAKOTO.git
 
 ---
 
@@ -88,12 +88,12 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1.
+2.
+3.
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1.
+2.
+3.

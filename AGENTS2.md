@@ -8,7 +8,7 @@
 
 ## Workflow Git demandé par l'étudiant (prime sur le reste)
 
-- Étudiant A : **ETU 4792**, NJATOSOA Abrahama Mavana.
+- Étudiant A : **ETU 5068**, ANDRYRAKOTO Diary Messi.
 - **Une branche par tâche** (T1, T2, ... T8), nommée `t<N>-<sujet-court>` (ex. `t3-disponibilite-r4`).
 - **Un commit minimum par tâche**, message commençant par le numéro de tâche, selon `ENONCE.md` §7 et `AIDE-GIT.md` :
   `T3 : disponibilité R4`.

@@ -22,39 +22,91 @@ Flight::route('GET /', function () {
     ]);
 });
 
-// T1 : réserver des repas (les règles R1 à R4 arrivent ensuite).
+// T1 + T2 : réserver des repas, après validation de R1 puis R2.
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
     $donnees = Flight::request()->data->getData();
 
     $client = trim((string) ($donnees['client'] ?? ''));
     $menu = (string) ($donnees['menu'] ?? '');
-    $couverts = (int) ($donnees['couverts'] ?? 0);
-    $dateDebut = (string) ($donnees['date_debut'] ?? '');
-    $dateFin = (string) ($donnees['date_fin'] ?? '');
-    $dateJour = (string) ($donnees['date_jour'] ?? '');
+    $couvertsTexte = trim((string) ($donnees['couverts'] ?? ''));
+    $dateDebut = trim((string) ($donnees['date_debut'] ?? ''));
+    $dateFin = trim((string) ($donnees['date_fin'] ?? ''));
+    $dateJour = trim((string) ($donnees['date_jour'] ?? ''));
 
-    // Le montant sera calculé au niveau 2 (R5 à R7) : 0 pour l'instant.
-    $stmt = $pdo->prepare(
-        'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-         VALUES (:client, :menu, :couverts, :date_debut, :date_fin, 0, :statut, :date_reservation)'
-    );
-    $stmt->execute([
-        ':client' => $client,
-        ':menu' => $menu,
-        ':couverts' => $couverts,
-        ':date_debut' => $dateDebut,
-        ':date_fin' => $dateFin,
-        ':statut' => 'confirmee',
-        ':date_reservation' => $dateJour,
+    $saisie = [
+        'client' => $client,
+        'menu' => $menu,
+        'couverts' => $couvertsTexte,
+        'date_debut' => $dateDebut,
+        'date_fin' => $dateFin,
+    ];
+
+    $erreur = null;
+
+    // R1 : saisies correctes.
+    $couverts = filter_var($couvertsTexte, FILTER_VALIDATE_INT, [
+        'options' => ['min_range' => 1, 'max_range' => 50],
     ]);
+    $stmtMenu = $pdo->prepare('SELECT 1 FROM menus WHERE code = :code');
+    $stmtMenu->execute([':code' => $menu]);
+
+    if ($client === '' || mb_strlen($client) > 40) {
+        $erreur = 'R1 : le nom du client doit contenir de 1 à 40 caractères.';
+    } elseif ($couverts === false) {
+        $erreur = 'R1 : le nombre de couverts par jour doit être un entier de 1 à 50.';
+    } elseif ($stmtMenu->fetchColumn() === false) {
+        $erreur = 'R1 : le menu choisi n\'existe pas.';
+    }
+
+    // R2 : dates correctes.
+    $dateValide = static function (string $texte): bool {
+        $d = DateTime::createFromFormat('!Y-m-d', $texte);
+
+        return $d !== false && $d->format('Y-m-d') === $texte;
+    };
+
+    if ($erreur === null) {
+        if (!$dateValide($dateDebut) || !$dateValide($dateFin)) {
+            $erreur = 'R2 : les dates doivent être au format AAAA-MM-JJ et exister.';
+        } elseif ($dateFin < $dateDebut) {
+            $erreur = 'R2 : la date de fin ne peut pas être avant la date de début.';
+        } else {
+            $duree = (int) (new DateTime($dateDebut))->diff(new DateTime($dateFin))->format('%a') + 1;
+            if ($duree > 5) {
+                $erreur = 'R2 : la durée ne peut pas dépasser 5 jours.';
+            }
+        }
+    }
+
+    if ($erreur === null) {
+        // Le montant sera calculé au niveau 2 (R5 à R7) : 0 pour l'instant.
+        $stmt = $pdo->prepare(
+            'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+             VALUES (:client, :menu, :couverts, :date_debut, :date_fin, 0, :statut, :date_reservation)'
+        );
+        $stmt->execute([
+            ':client' => $client,
+            ':menu' => $menu,
+            ':couverts' => $couverts,
+            ':date_debut' => $dateDebut,
+            ':date_fin' => $dateFin,
+            ':statut' => 'confirmee',
+            ':date_reservation' => $dateJour,
+        ]);
+        $message = 'Réservation n° ' . $pdo->lastInsertId() . ' enregistrée.';
+        $type = 'succes';
+    } else {
+        $message = $erreur;
+        $type = 'erreur';
+    }
 
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message' => 'Réservation n° ' . $pdo->lastInsertId() . ' enregistrée.',
-        'type' => 'succes',
-        'saisie' => [],
+        'message' => $message,
+        'type' => $type,
+        'saisie' => $erreur === null ? [] : $saisie,
         'dateJour' => $dateJour !== '' ? $dateJour : '2026-03-02',
     ]);
 });

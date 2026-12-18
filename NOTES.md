@@ -80,7 +80,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+- R1 et R2 sont validées avant R3 et R4 dans la route `POST /reserver`, dans `public/index.php`.
+- R3 vérifie la date du jour reçue du formulaire et impose que le premier jour soit au moins à deux jours.
+- R4 parcourt chaque jour de la période et interroge uniquement les réservations avec `statut = 'confirmee'` ; les lignes annulées ne participent pas à la somme.
 
 ---
 
@@ -88,12 +90,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1.
-2.
-3.
-
-### Niveau 2
-
-1.
-2.
-3.
+1. Les contrôles du navigateur améliorent l'expérience, mais ils peuvent être contournés avec des outils HTTP ou désactivés. Le serveur doit donc reprendre toutes les validations sur les données reçues.
+2. Dans R4, la requête SQL filtre avec `statut = 'confirmee'`, donc une réservation annulée est exclue. Si on l'oubliait, Mme Hanta verrait des places plus occupées qu'elles ne le sont réellement, avec des refus alors que la cuisine dispose encore de capacité.
+3. L'ordre fixe permet d'afficher une seule erreur et de rendre le comportement prévisible. Par exemple, un client absent avec 51 couverts viole R1 sur le nom et R1 sur les couverts ; l'entrée est refusée par R1 sans passer à R2/R3/R4. De même, une date dépassant 5 jours avec un début trop proche peut faire apparaître R2 en premier.

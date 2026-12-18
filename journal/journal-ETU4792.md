@@ -17,6 +17,7 @@ Une ligne par tâche (ou par correction importante).
 | 2026-12-18 | T4 : jeux d'essai niveau 1 | aa5f63e | N1-01 à N1-24 : tous conformes (R1 à R4) | A relu et testé le code de B (T3) ; relecture de mon code par B : à faire |
 | 2026-12-18 | T6 : annulation R8 | c24e238 | N2-10 à N2-19 | En attente (B) |
 | 2026-12-18 | T7 : jeux d'essai niveau 2 | b8abec1 | N2-01 à N2-19 : 19/19 conformes (prix et annulations) | A relu et testé le code de B (T5) ; relecture de mon code (T6) par B : à faire |
+| 2026-12-18 | T8 : journaux, étiquette et dépôt | niveau-2 → d2f2569 (posée par B) | Vérification en ligne : dépôt public, 4 journaux présents, étiquettes niveau-1 et niveau-2 visibles | B a relu T6 ; A a relu T5 (T7) |
 
 ## Difficultés rencontrées
 

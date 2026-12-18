@@ -17,6 +17,7 @@ Une ligne par demande.
 | 3   | 2026-12-18 | SubQ Savant 1.4 Free (OpenCode) | Vérifier les jeux d'essai du niveau 1 | Gardée | N1-01 à N1-24 conformes | aa5f63e |
 | 4   | 2026-12-18 | SubQ Savant 1.4 Free (OpenCode) | Implémenter l'annulation R8 (route /annuler/@id) | Gardée, relue ligne par ligne | php -l + N2-10 à N2-19 conformes (remboursements 100/50/0 %, refus corrects) | c24e238 |
 | 5   | 2026-12-18 | SubQ Savant 1.4 Free (OpenCode) | Vérifier les jeux d'essai du niveau 2 (prix et annulations) | Gardée | N2-01 à N2-19 conformes (montants exacts, remboursements 100/50/0 %, refus R8) | b8abec1 |
+| 6   | 2026-12-18 | SubQ Savant 1.4 Free (OpenCode) | Vérifier journaux, étiquette et dépôt du niveau 2 | Gardée | Dépôt public, 4 journaux et étiquettes niveau-1/niveau-2 confirmés via gh | d2f2569 |
 
 ## Bilan personnel
 

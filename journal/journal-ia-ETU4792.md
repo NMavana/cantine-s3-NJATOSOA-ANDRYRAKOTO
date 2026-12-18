@@ -12,7 +12,7 @@ Une ligne par demande.
 
 | N°  | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 | --- | ---- | ----- | ---------------- | ------------------------------------------------ | ------------------ | -------------- |
-| 1   |      |       |                  |                                                  |                    |                |
+| 1 | 2026-12-18 | SubQ Savant 1.4 Free (OpenCode) | Implémenter T1 : route POST /reserver, enregistrement montant 0, message | Gardée, relue ligne par ligne | php -l + test curl : réservation créée (montant 0, statut confirmee, date_reservation reçue) | 4f9bd50 |
 | 2   |      |       |                  |                                                  |                    |                |
 
 ## Bilan personnel

@@ -12,7 +12,7 @@ Une ligne par demande.
 
 | N°  | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 | --- | ---- | ----- | ---------------- | ------------------------------------------------ | ------------------ | -------------- |
-| 1   |      |       |                  |                                                  |                    |                |
+| 1   | 2026-12-18 | GitHub Copilot | Implémenter seule la tâche T3 R3/R4 dans la route existante | Gardée après modification : ajout du contrôle du délai avec date du jour explicite, puis requêtes préparées de somme des couverts confirmés jour par jour | php -l ; base réinitialisée ; tests HTTP N1-15 à N1-24 sélectionnés | e80bffc |
 | 2   |      |       |                  |                                                  |                    |                |
 
 ## Bilan personnel

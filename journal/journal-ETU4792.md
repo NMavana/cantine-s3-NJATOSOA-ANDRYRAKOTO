@@ -16,6 +16,7 @@ Une ligne par tâche (ou par correction importante).
 | 2026-12-18 | T2 | 2ce0b12 | N1-01 à N1-14 (R1/R2) | En attente (B) |
 | 2026-12-18 | T4 : jeux d'essai niveau 1 | aa5f63e | N1-01 à N1-24 : tous conformes (R1 à R4) | A relu et testé le code de B (T3) ; relecture de mon code par B : à faire |
 | 2026-12-18 | T6 : annulation R8 | c24e238 | N2-10 à N2-19 | En attente (B) |
+| 2026-12-18 | T7 : jeux d'essai niveau 2 | b8abec1 | N2-01 à N2-19 : 19/19 conformes (prix et annulations) | A relu et testé le code de B (T5) ; relecture de mon code (T6) par B : à faire |
 
 ## Difficultés rencontrées
 

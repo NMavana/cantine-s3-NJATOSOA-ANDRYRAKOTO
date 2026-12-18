@@ -16,6 +16,7 @@ Une ligne par demande.
 | 2   | 2026-12-18 | SubQ Savant 1.4 Free (OpenCode) | Suggérer une implementation T2 : validations R1 et R2                                    | Gardée, relue ligne par ligne                    | php -l + 14 cas curl (N1-01 à N1-14) : tous conformes                                        | 2ce0b12        |
 | 3   | 2026-12-18 | SubQ Savant 1.4 Free (OpenCode) | Vérifier les jeux d'essai du niveau 1 | Gardée | N1-01 à N1-24 conformes | aa5f63e |
 | 4   | 2026-12-18 | SubQ Savant 1.4 Free (OpenCode) | Implémenter l'annulation R8 (route /annuler/@id) | Gardée, relue ligne par ligne | php -l + N2-10 à N2-19 conformes (remboursements 100/50/0 %, refus corrects) | c24e238 |
+| 5   | 2026-12-18 | SubQ Savant 1.4 Free (OpenCode) | Vérifier les jeux d'essai du niveau 2 (prix et annulations) | Gardée | N2-01 à N2-19 conformes (montants exacts, remboursements 100/50/0 %, refus R8) | b8abec1 |
 
 ## Bilan personnel
 

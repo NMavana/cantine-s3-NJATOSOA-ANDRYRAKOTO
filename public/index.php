@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\ReservationPrix;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -48,14 +49,15 @@ Flight::route('POST /reserver', function () {
     $couverts = filter_var($couvertsTexte, FILTER_VALIDATE_INT, [
         'options' => ['min_range' => 1, 'max_range' => 50],
     ]);
-    $stmtMenu = $pdo->prepare('SELECT 1 FROM menus WHERE code = :code');
+    $stmtMenu = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
     $stmtMenu->execute([':code' => $menu]);
+    $prixCouvert = $stmtMenu->fetchColumn();
 
     if ($client === '' || mb_strlen($client) > 40) {
         $erreur = 'R1 : le nom du client doit contenir de 1 à 40 caractères.';
     } elseif ($couverts === false) {
         $erreur = 'R1 : le nombre de couverts par jour doit être un entier de 1 à 50.';
-    } elseif ($stmtMenu->fetchColumn() === false) {
+    } elseif ($prixCouvert === false) {
         $erreur = 'R1 : le menu choisi n\'existe pas.';
     }
 
@@ -126,10 +128,10 @@ Flight::route('POST /reserver', function () {
     }
 
     if ($erreur === null) {
-        // Le montant sera calculé au niveau 2 (R5 à R7) : 0 pour l'instant.
+        $montant = ReservationPrix::calculer($couverts, $duree, (int) $prixCouvert, $ecart);
         $stmt = $pdo->prepare(
             'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-             VALUES (:client, :menu, :couverts, :date_debut, :date_fin, 0, :statut, :date_reservation)'
+             VALUES (:client, :menu, :couverts, :date_debut, :date_fin, :montant, :statut, :date_reservation)'
         );
         $stmt->execute([
             ':client' => $client,
@@ -137,10 +139,12 @@ Flight::route('POST /reserver', function () {
             ':couverts' => $couverts,
             ':date_debut' => $dateDebut,
             ':date_fin' => $dateFin,
+            ':montant' => $montant,
             ':statut' => 'confirmee',
             ':date_reservation' => $dateJour,
         ]);
-        $message = 'Réservation n° ' . $pdo->lastInsertId() . ' enregistrée.';
+        $message = 'Réservation n° ' . $pdo->lastInsertId() . ' enregistrée. Montant : '
+            . number_format($montant, 0, '', ' ') . ' Ar.';
         $type = 'succes';
     } else {
         $message = $erreur;

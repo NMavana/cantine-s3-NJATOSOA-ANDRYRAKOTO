@@ -79,6 +79,52 @@ Flight::route('POST /reserver', function () {
         }
     }
 
+    // R3 : délai de préparation.
+    if ($erreur === null) {
+        $jourReference = DateTime::createFromFormat('!Y-m-d', $dateJour);
+
+        if ($jourReference === false || $jourReference->format('Y-m-d') !== $dateJour) {
+            $erreur = 'R3 : la date du jour doit être au format AAAA-MM-JJ et exister.';
+        } else {
+            $premierJour = new DateTime($dateDebut);
+            $ecart = (int) $jourReference->diff($premierJour)->format('%r%a');
+
+            if ($ecart < 2) {
+                $erreur = 'R3 : le premier jour doit être au moins 2 jours après la date du jour.';
+            }
+        }
+    }
+
+    // R4 : disponibilité pour chaque jour de la période.
+    if ($erreur === null) {
+        $stmtCouverts = $pdo->prepare(
+            'SELECT COALESCE(SUM(couverts), 0)
+             FROM reservations
+             WHERE statut = :statut
+               AND date_debut <= :jour
+               AND date_fin >= :jour'
+        );
+
+        $jour = new DateTime($dateDebut);
+        $dernierJour = new DateTime($dateFin);
+
+        while ($jour <= $dernierJour) {
+            $jourTexte = $jour->format('Y-m-d');
+            $stmtCouverts->execute([
+                ':statut' => 'confirmee',
+                ':jour' => $jourTexte,
+            ]);
+            $dejaReserves = (int) $stmtCouverts->fetchColumn();
+
+            if ($dejaReserves + $couverts > 120) {
+                $erreur = 'R4 : la cuisine ne peut pas servir plus de 120 couverts le ' . $jourTexte . '.';
+                break;
+            }
+
+            $jour->modify('+1 day');
+        }
+    }
+
     if ($erreur === null) {
         // Le montant sera calculé au niveau 2 (R5 à R7) : 0 pour l'instant.
         $stmt = $pdo->prepare(

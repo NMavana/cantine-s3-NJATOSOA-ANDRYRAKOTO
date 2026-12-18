@@ -15,6 +15,7 @@ Une ligne par tâche (ou par correction importante).
 | 2026-12-18 | T1 | 4f9bd50 | Test manuel : réservation valide (Rakoto, 20 couverts, classique) → n° 11 créée, montant 0 | En attente (B) |
 | 2026-12-18 | T2 | 2ce0b12 | N1-01 à N1-14 (R1/R2) | En attente (B) |
 | 2026-12-18 | T4 : jeux d'essai niveau 1 | aa5f63e | N1-01 à N1-24 : tous conformes (R1 à R4) | A relu et testé le code de B (T3) ; relecture de mon code par B : à faire |
+| 2026-12-18 | T6 : annulation R8 | c24e238 | N2-10 à N2-19 | En attente (B) |
 
 ## Difficultés rencontrées
 

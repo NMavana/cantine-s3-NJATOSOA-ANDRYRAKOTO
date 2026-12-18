@@ -12,7 +12,7 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 | ---- | ----- | -------------- | ------------------------------- | ---------------------------------------- |
-|      |       |                |                                 |                                          |
+| 2026-12-18 | T1 | 4f9bd50 | Test manuel : réservation valide (Rakoto, 20 couverts, classique) → n° 11 créée, montant 0 | En attente (B) |
 |      |       |                |                                 |                                          |
 |      |       |                |                                 |                                          |
 

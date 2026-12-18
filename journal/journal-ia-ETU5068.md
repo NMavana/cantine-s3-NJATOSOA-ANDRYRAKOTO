@@ -13,7 +13,7 @@ Une ligne par demande.
 | N°  | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 | --- | ---- | ----- | ---------------- | ------------------------------------------------ | ------------------ | -------------- |
 | 1   | 2026-12-18 | GitHub Copilot | Implémenter seule la tâche T3 R3/R4 dans la route existante | Gardée après modification : ajout du contrôle du délai avec date du jour explicite, puis requêtes préparées de somme des couverts confirmés jour par jour | php -l ; base réinitialisée ; tests HTTP N1-15 à N1-24 sélectionnés | e80bffc |
-| 2   |      |       |                  |                                                  |                    |                |
+| 2 | 2026-12-18 | GitHub Copilot | Implémenter le calcul du montant T5 (R5, R6, R7) et le brancher à la réservation | Gardée : calcul séparé en classe, calculs en entiers et affichage/enregistrement du montant | Syntaxe PHP ; tests directs et HTTP N2-01 à N2-09 : 9/9, montant vérifié en SQLite | c1ce00f |
 
 ## Bilan personnel
 

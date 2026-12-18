@@ -14,7 +14,7 @@ Une ligne par tâche (ou par correction importante).
 | ---- | ----- | -------------- | ------------------------------- | ---------------------------------------- |
 | 2026-12-18 | T3 : délai R3 et disponibilité R4 | e80bffc | N1-15, N1-16, N1-17, N1-18, N1-19, N1-20, N1-21, N1-22, N1-23, N1-24 | À faire par A lors de la relecture croisée |
 | 2026-12-18 | T4 : jeux d'essai niveau 1 et réponses | 83fe560 | N1-01 à N1-24 : 24/24 réussis sur base réinitialisée avant chaque cas | Relecture commune avec A : code T1/T2/T3 vérifié |
-|      |       |                |                                 |                                          |
+| 2026-12-18 | T5 : calcul du montant R5, R6 et R7 | c1ce00f | N2-01 à N2-09 : 9/9 réussis, montant affiché et enregistré | À relire par A |
 
 ## Difficultés rencontrées
 

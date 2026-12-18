@@ -157,4 +157,68 @@ Flight::route('POST /reserver', function () {
     ]);
 });
 
+// T6 : annuler une réservation (R8).
+Flight::route('POST /annuler/@id', function (string $id) {
+    $pdo = Database::connexion();
+    $donnees = Flight::request()->data->getData();
+    $dateJour = trim((string) ($donnees['date_jour'] ?? ''));
+
+    $stmt = $pdo->prepare('SELECT * FROM reservations WHERE id = :id');
+    $stmt->execute([':id' => (int) $id]);
+    $reservation = $stmt->fetch();
+
+    $jourReference = DateTime::createFromFormat('!Y-m-d', $dateJour);
+    $dateJourValide = $jourReference !== false && $jourReference->format('Y-m-d') === $dateJour;
+
+    $erreur = null;
+    $ecart = 0;
+
+    if ($reservation === false) {
+        $erreur = 'R8 : réservation introuvable.';
+    } elseif ($reservation['statut'] === 'annulee') {
+        $erreur = 'R8 : cette réservation est déjà annulée.';
+    } elseif (!$dateJourValide) {
+        $erreur = 'R8 : la date du jour doit être au format AAAA-MM-JJ et exister.';
+    } else {
+        // Écart en jours entre la date du jour et le premier repas (négatif : déjà commencée).
+        $ecart = (int) $jourReference->diff(new DateTime($reservation['date_debut']))->format('%r%a');
+        if ($ecart < 0) {
+            $erreur = 'R8 : la réservation a déjà commencé, annulation impossible.';
+        }
+    }
+
+    if ($erreur === null) {
+        $pourcentage = $ecart >= 7 ? 100 : ($ecart >= 3 ? 50 : 0);
+        $remboursement = intdiv((int) $reservation['montant'] * $pourcentage, 100);
+
+        $stmt = $pdo->prepare(
+            'UPDATE reservations
+             SET statut = :statut, date_annulation = :date_annulation, remboursement = :remboursement
+             WHERE id = :id'
+        );
+        $stmt->execute([
+            ':statut' => 'annulee',
+            ':date_annulation' => $dateJour,
+            ':remboursement' => $remboursement,
+            ':id' => $reservation['id'],
+        ]);
+
+        $message = 'Réservation n° ' . $reservation['id'] . ' annulée. Remboursement : '
+            . number_format($remboursement, 0, '', ' ') . ' Ar (' . $pourcentage . ' %).';
+        $type = 'succes';
+    } else {
+        $message = $erreur;
+        $type = 'erreur';
+    }
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $message,
+        'type' => $type,
+        'saisie' => [],
+        'dateJour' => $dateJourValide ? $dateJour : '2026-03-02',
+    ]);
+});
+
 Flight::start();

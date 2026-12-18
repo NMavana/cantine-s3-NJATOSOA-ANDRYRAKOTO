@@ -93,3 +93,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 1. Les contrôles du navigateur améliorent l'expérience, mais ils peuvent être contournés avec des outils HTTP ou désactivés. Le serveur doit donc reprendre toutes les validations sur les données reçues.
 2. Dans R4, la requête SQL filtre avec `statut = 'confirmee'`, donc une réservation annulée est exclue. Si on l'oubliait, Mme Hanta verrait des places plus occupées qu'elles ne le sont réellement, avec des refus alors que la cuisine dispose encore de capacité.
 3. L'ordre fixe permet d'afficher une seule erreur et de rendre le comportement prévisible. Par exemple, un client absent avec 51 couverts viole R1 sur le nom et R1 sur les couverts ; l'entrée est refusée par R1 sans passer à R2/R3/R4. De même, une date dépassant 5 jours avec un début trop proche peut faire apparaître R2 en premier.
+
+### Niveau 2
+
+1. Les Ariary sont stockés en entiers pour éviter les erreurs de précision des nombres flottants. En PHP, `0.1 + 0.2 == 0.3` donne `false`, car ces décimaux ne sont pas représentés exactement en binaire ; garder l'argent en unités entières rend les calculs prévisibles.
+2. Le statut conserve l'historique de la réservation au lieu d'effacer la ligne. Une suppression ferait perdre notamment le montant d'origine et les dates/statut liés à l'annulation, ce qui empêche aussi de savoir quelles places ont été libérées.
+3. Passer la date du jour en paramètre rend les tests déterministes et permet de rejouer les mêmes cas sans dépendre de la date réelle de la machine. On peut aussi tester facilement les limites de remboursement en choisissant la date qui donne exactement l'écart voulu.

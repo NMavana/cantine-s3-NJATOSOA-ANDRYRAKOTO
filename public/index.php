@@ -22,6 +22,41 @@ Flight::route('GET /', function () {
     ]);
 });
 
-// Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+// T1 : réserver des repas (les règles R1 à R4 arrivent ensuite).
+Flight::route('POST /reserver', function () {
+    $pdo = Database::connexion();
+    $donnees = Flight::request()->data->getData();
+
+    $client = trim((string) ($donnees['client'] ?? ''));
+    $menu = (string) ($donnees['menu'] ?? '');
+    $couverts = (int) ($donnees['couverts'] ?? 0);
+    $dateDebut = (string) ($donnees['date_debut'] ?? '');
+    $dateFin = (string) ($donnees['date_fin'] ?? '');
+    $dateJour = (string) ($donnees['date_jour'] ?? '');
+
+    // Le montant sera calculé au niveau 2 (R5 à R7) : 0 pour l'instant.
+    $stmt = $pdo->prepare(
+        'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+         VALUES (:client, :menu, :couverts, :date_debut, :date_fin, 0, :statut, :date_reservation)'
+    );
+    $stmt->execute([
+        ':client' => $client,
+        ':menu' => $menu,
+        ':couverts' => $couverts,
+        ':date_debut' => $dateDebut,
+        ':date_fin' => $dateFin,
+        ':statut' => 'confirmee',
+        ':date_reservation' => $dateJour,
+    ]);
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => 'Réservation n° ' . $pdo->lastInsertId() . ' enregistrée.',
+        'type' => 'succes',
+        'saisie' => [],
+        'dateJour' => $dateJour !== '' ? $dateJour : '2026-03-02',
+    ]);
+});
 
 Flight::start();
